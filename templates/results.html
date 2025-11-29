@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SPI-X Scan Results</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🧾 Scan Results</h1>
+
+    <p><strong>Scan Type:</strong> {{ result.type }}</p>
+    <p><strong>Input:</strong> {{ result.input }}</p>
+
+    {% if "error" in result.result %}
+      <p><strong>Error:</strong> {{ result.result.error }}</p>
+    {% else %}
+      <ul>
+        {% for key, value in result.result.items() %}
+          <li>
+            <strong>{{ key.capitalize() }}:</strong>
+            {% if value is iterable and value is not string %}
+              <ul>
+                {% for item in value %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              {{ value }}
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <a href="/">🔙 Back to Home</a>
+  </div>
+</body>
+</html>

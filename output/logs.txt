@@ -1,0 +1,2 @@
+[2025-11-28 16:45:12] INFO: Scan started for input: test@example.com
+[2025-11-28 16:45:13] INFO: Scan completed. Type: email. Breaches found: 2
